@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div class="entry">   
     <div align="center" class="link">
@@ -7,7 +12,7 @@
     </div>   
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $action  = isset($_GET['action'])?$_GET['action']:NULL;
+            $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
             echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -38,8 +43,8 @@
                 echo "<tr class='isi'>
                         <td>
                             <center>
-                                <a href=?act=InputSttswp&action=UBAH&stts=".str_replace(" ","_",$baris[0]).">[edit]</a>
-                                <a href=?act=ListSttswp&action=HAPUS&stts=".str_replace(" ","_",$baris[0]).">[hapus]</a>
+                                <a href=?act=InputSttswp&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0])).">[edit]</a>
+                                <a href=?act=ListSttswp&action=HAPUS&stts=".urlencode(str_replace(" ","_",$baris[0])).">[hapus]</a>
                             </center>
                         </td>
                         <td>$baris[0]</td>
@@ -60,7 +65,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" stts_wp "," stts ='".validTeks(str_replace("_"," ",$_GET['stts']))."' ","?act=ListSttswp");
+                Hapus(" stts_wp "," stts ='".validTeks(str_replace("_"," ",(isset($_GET['stts'])?$_GET['stts']:"")))."' ","?act=ListSttswp");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -70,7 +75,7 @@
     <?php
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuswp/LaporanStatusWp.php?&keyword=$keyword>Laporan</a> | <a target=_blank href=../penggajian/pages/statuswp/LaporanStatusWpExel.php?&keyword=$keyword>Excel</a> |</div></td>                        
+                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/statuswp/LaporanStatusWp.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/statuswp/LaporanStatusWpExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
                 </tr>     
              </table>");
     ?>

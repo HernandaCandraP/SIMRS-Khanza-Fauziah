@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
      <div align="center" class="link">
 	<a href=?act=DetailTunjanganBulanan&action=TAMBAH>| Ms.Tunj Bulanan |</a>
@@ -9,7 +14,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action     = isset($_GET['action'])?$_GET['action']:NULL;
+                $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id         = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
 		$nama       = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
                 $tnj        = validangka(isset($_GET['tnj'])?$_GET['tnj']:NULL);
@@ -45,7 +50,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tunjangan_bulanan ","'0','$nama','$tnj' "," Master Tunjangan bulanan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTunjanganBulanan&action=TAMBAH&nama='$nama'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTunjanganBulanan&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan sudah ada..!!!</b>";
@@ -57,7 +62,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tunjangan_bulanan ","tnj='$tnj',nama='$nama' WHERE id='$id' "," Master Tunjangan bulanan");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTunjanganBulanan&action=TAMBAH&nama='$nama'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTunjanganBulanan&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -84,8 +89,8 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=?act=DetailTunjanganBulanan&action=UBAH&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1])."&tnj=".$baris[2].">[edit]</a>
-                                        <a href=?act=DetailTunjanganBulanan&action=HAPUS&id=".$baris[0]."&nama=".str_replace(" ","_",$baris[1]).">[hapus]</a>
+                                        <a href=?act=DetailTunjanganBulanan&action=UBAH&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1]))."&tnj=".$baris[2].">[edit]</a>
+                                        <a href=?act=DetailTunjanganBulanan&action=HAPUS&id=".$baris[0]."&nama=".urlencode(str_replace(" ","_",$baris[1])).">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[1]</td>
