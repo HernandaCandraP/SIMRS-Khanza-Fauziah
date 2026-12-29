@@ -4119,6 +4119,16 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         BtnCari1ActionPerformed(null);
     }
     
+    public void setNoRmBerkas(String norm,String nama) {
+        NoRM.setText(norm);
+        NmPasien.setText(nama);
+        isPasien();
+        TabRawat.setSelectedIndex(2);
+        chkSemua.setSelected(false);
+        chkBerkasDigital.setSelected(true);
+        BtnCari1ActionPerformed(null);
+    }
+    
     public void setNoRawat(String norawat) {
         TabRawat.setSelectedIndex(2);
         NoRawat.setText(norawat);

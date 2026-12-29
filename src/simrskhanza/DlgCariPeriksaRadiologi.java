@@ -2559,6 +2559,13 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         Sequel.cariIsi("select reg_periksa.tgl_registrasi from reg_periksa where reg_periksa.no_rawat='"+norw+"'", Tgl1);
     }
     
+    public void setNoRm(String norm,String nama,String tanggal) {
+        kdmem.setText(norm);
+        nmmem.setText(nama);
+        Tgl1.setSelectedItem(tanggal);
+        runBackground(() -> tampil());
+    }
+    
     private void getData() {
         Kd2.setText("");
         if(tbDokter.getSelectedRow()!= -1){

@@ -518,6 +518,7 @@ import bridging.SatuSehatMapingTindakanRanapKPTL;
 import bridging.SatuSehatMapingVaksin;
 import bridging.SatuSehatReferensiPasien;
 import bridging.SatuSehatReferensiPraktisi;
+import bridging.SatuSehatKirimEpisodeOfCare;
 import bridging.SmartKlaimBPJSKirimFHIR;
 import bridging.SmartKlaimBPJSMappingPenyakit;
 import bridging.SmartKlaimBPJSMappingProsedur;
@@ -16510,15 +16511,23 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     
     private void btnPerawatanPasienCoronaActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        INACBGPerawatanCorona form=new INACBGPerawatanCorona(this,false);
-        form.isCek();
-        form.tampil();
-        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
-        form.setLocationRelativeTo(PanelUtama);
-        form.setVisible(true);
         DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimEpisodeOfCare aplikasi=new SatuSehatKirimEpisodeOfCare(this,false);
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
         this.setCursor(Cursor.getDefaultCursor());
+//        isTutup();
+//        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+//        INACBGPerawatanCorona form=new INACBGPerawatanCorona(this,false);
+//        form.isCek();
+//        form.tampil();
+//        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+//        form.setLocationRelativeTo(PanelUtama);
+//        form.setVisible(true);
+//        DlgHome.dispose();
+//        this.setCursor(Cursor.getDefaultCursor());
     }
     
     private void btnMasterMasalahKeperawatanGigiActionPerformed(java.awt.event.ActionEvent evt) {
@@ -46471,8 +46480,8 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnDiagnosaPasienCorona.addActionListener(this::btnDiagnosaPasienCoronaActionPerformed);
         
         btnPerawatanPasienCorona = new widget.ButtonBig();
-        btnPerawatanPasienCorona.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_Night-sleep-sleeping-health_5994844.png"))); 
-        btnPerawatanPasienCorona.setText("Perawatan Pasien Corona");
+        btnPerawatanPasienCorona.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png"))); 
+        btnPerawatanPasienCorona.setText("Episode Of Care Satu Sehat");
         btnPerawatanPasienCorona.setIconTextGap(0);
         btnPerawatanPasienCorona.setName("btnPerawatanPasienCorona"); 
         btnPerawatanPasienCorona.setPreferredSize(new java.awt.Dimension(200, 90));

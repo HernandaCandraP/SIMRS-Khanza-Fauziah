@@ -417,6 +417,9 @@ public final class DlgCariObat extends javax.swing.JDialog {
         TPasien = new widget.TextBox();
         TNoRM = new widget.TextBox();
         LblNoRawat = new widget.TextBox();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        TBeratBadan = new javax.swing.JTextArea();
+        label14 = new widget.Label();
         TabRawat = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -693,11 +696,12 @@ public final class DlgCariObat extends javax.swing.JDialog {
         FormInput.add(LTotalTagihan);
         LTotalTagihan.setBounds(319, 70, 80, 23);
 
-        label12.setText("Tarif :");
+        label12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        label12.setText("Berat Badan");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(label12);
-        label12.setBounds(395, 40, 50, 23);
+        label12.setBounds(710, 0, 150, 23);
 
         Jeniskelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Beli Luar", "Karyawan", "Utama/BPJS" }));
         Jeniskelas.setName("Jeniskelas"); // NOI18N
@@ -736,7 +740,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         jLabel8.setBounds(4, 40, 65, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-09-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-12-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setPreferredSize(new java.awt.Dimension(100, 23));
@@ -868,11 +872,32 @@ public final class DlgCariObat extends javax.swing.JDialog {
         FormInput.add(LblNoRawat);
         LblNoRawat.setBounds(72, 10, 123, 23);
 
+        jScrollPane1.setName("jScrollPane1"); // NOI18N
+
+        TBeratBadan.setBackground(new java.awt.Color(255, 255, 255));
+        TBeratBadan.setColumns(20);
+        TBeratBadan.setForeground(new java.awt.Color(0, 0, 0));
+        TBeratBadan.setRows(5);
+        TBeratBadan.setCaretColor(new java.awt.Color(0, 0, 0));
+        TBeratBadan.setDisabledTextColor(new java.awt.Color(255, 0, 0));
+        TBeratBadan.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        TBeratBadan.setMinimumSize(new java.awt.Dimension(5, 19));
+        TBeratBadan.setName("TBeratBadan"); // NOI18N
+        jScrollPane1.setViewportView(TBeratBadan);
+
+        FormInput.add(jScrollPane1);
+        jScrollPane1.setBounds(710, 20, 160, 70);
+
+        label14.setText("Tarif :");
+        label14.setName("label14"); // NOI18N
+        label14.setPreferredSize(new java.awt.Dimension(50, 23));
+        FormInput.add(label14);
+        label14.setBounds(395, 40, 50, 23);
+
         internalFrame1.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 253));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -933,7 +958,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         Scroll2.setName("Scroll2"); // NOI18N
         Scroll2.setOpaque(true);
 
-        tbDetailObatRacikan.setAutoCreateRowSorter(false);
+        tbDetailObatRacikan.setAutoCreateRowSorter(true);
         tbDetailObatRacikan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbDetailObatRacikan.setComponentPopupMenu(Popup);
         tbDetailObatRacikan.setName("tbDetailObatRacikan"); // NOI18N
@@ -2086,6 +2111,7 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
+    private javax.swing.JTextArea TBeratBadan;
     private widget.TextBox TCari;
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
@@ -2104,9 +2130,11 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
     private widget.TextBox kdgudang;
     private widget.Label label12;
     private widget.Label label13;
+    private widget.Label label14;
     private widget.Label label21;
     private widget.Label label9;
     private widget.TextBox nmgudang;
@@ -3496,6 +3524,8 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     
     public void setNoRm(String norwt,String norm,String nama,String tanggal, String jam) {        
         aktifpcare="no";
+        String berat = Sequel.getBerat(norwt, "true");
+        TBeratBadan.setText(berat);
         TNoRw.setText(norwt);
         LblNoRawat.setText(norwt);
         TNoRM.setText(norm);
@@ -3510,6 +3540,8 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     
     public void setNoRm2(String norwt,String norm,String nama,Date tanggal, String jam,String menit,String detik,boolean cekbox) {        
         aktifpcare="no";
+        String berat = Sequel.getBerat(norwt, "true");
+        TBeratBadan.setText(berat);
         TNoRw.setText(norwt);
         LblNoRawat.setText(norwt);
         TNoRM.setText(norm);

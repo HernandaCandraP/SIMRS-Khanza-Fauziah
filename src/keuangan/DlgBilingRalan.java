@@ -1567,10 +1567,9 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         jLabel4.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass1.add(jLabel4);
 
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-03-2026 08:38:10" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026 10:34:48" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DTPTgl.setName("DTPTgl"); // NOI18N
-        DTPTgl.setOpaque(false);
         DTPTgl.setPreferredSize(new java.awt.Dimension(140, 23));
         DTPTgl.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1581,9 +1580,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
 
         internalFrame1.add(panelGlass1, java.awt.BorderLayout.PAGE_START);
 
-        TabRawat.setBackground(new java.awt.Color(255, 255, 255));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1660,7 +1657,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkPotongan.setText("Potongan");
         chkPotongan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkPotongan.setName("chkPotongan"); // NOI18N
-        chkPotongan.setOpaque(false);
         chkPotongan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkPotonganActionPerformed(evt);
@@ -1673,7 +1669,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkLaborat.setText("Laboratorium");
         chkLaborat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkLaborat.setName("chkLaborat"); // NOI18N
-        chkLaborat.setOpaque(false);
         chkLaborat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkLaboratActionPerformed(evt);
@@ -1686,7 +1681,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkTarifDokter.setText("Tarif Dokter");
         chkTarifDokter.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkTarifDokter.setName("chkTarifDokter"); // NOI18N
-        chkTarifDokter.setOpaque(false);
         chkTarifDokter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkTarifDokterActionPerformed(evt);
@@ -1699,7 +1693,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkTarifPrm.setText("Tarif Paramedis");
         chkTarifPrm.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkTarifPrm.setName("chkTarifPrm"); // NOI18N
-        chkTarifPrm.setOpaque(false);
         chkTarifPrm.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkTarifPrmActionPerformed(evt);
@@ -1712,7 +1705,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkRadiologi.setText("Radiologi");
         chkRadiologi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkRadiologi.setName("chkRadiologi"); // NOI18N
-        chkRadiologi.setOpaque(false);
         chkRadiologi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkRadiologiActionPerformed(evt);
@@ -1725,7 +1717,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkTambahan.setText("Tambahan");
         chkTambahan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkTambahan.setName("chkTambahan"); // NOI18N
-        chkTambahan.setOpaque(false);
         chkTambahan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkTambahanActionPerformed(evt);
@@ -1738,7 +1729,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkObat.setText("Obat");
         chkObat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkObat.setName("chkObat"); // NOI18N
-        chkObat.setOpaque(false);
         chkObat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkObatActionPerformed(evt);
@@ -1757,7 +1747,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkSarpras.setText("Sarpras");
         chkSarpras.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkSarpras.setName("chkSarpras"); // NOI18N
-        chkSarpras.setOpaque(false);
         chkSarpras.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkSarprasActionPerformed(evt);
@@ -1778,7 +1767,6 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkAdministrasi.setText("Administrasi");
         chkAdministrasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         chkAdministrasi.setName("chkAdministrasi"); // NOI18N
-        chkAdministrasi.setOpaque(false);
         chkAdministrasi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkAdministrasiActionPerformed(evt);

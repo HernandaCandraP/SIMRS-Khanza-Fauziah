@@ -238,6 +238,11 @@ public class DlgAntrian extends javax.swing.JDialog{
         Loket.setEditable(false);
         Loket.setText("1");
         Loket.setName("Loket"); // NOI18N
+        Loket.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LoketActionPerformed(evt);
+            }
+        });
         panelisi5.add(Loket);
         Loket.setBounds(65, 12, 40, 24);
 
@@ -389,6 +394,10 @@ public class DlgAntrian extends javax.swing.JDialog{
             System.out.println(e);
         }  
     }//GEN-LAST:event_BtnBatal3ActionPerformed
+
+    private void LoketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoketActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LoketActionPerformed
 
 
 

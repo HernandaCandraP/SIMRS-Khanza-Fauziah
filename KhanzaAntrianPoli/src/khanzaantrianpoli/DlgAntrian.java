@@ -1020,7 +1020,7 @@ private void ppAntri1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 labelpas1.setText(tabMode1.getValueAt(0,2).toString());
                 norawat1.setText(tabMode1.getValueAt(0,3).toString());
                 labeldokter1.setText(tabMode1.getValueAt(0,4).toString());
-                Sequel.queryu("update reg_periksa set stts='Sudah' where no_rawat='"+tabMode1.getValueAt(0,3).toString()+"'");
+//                Sequel.queryu("update reg_periksa set stts='Sudah' where no_rawat='"+tabMode1.getValueAt(0,3).toString()+"'");
                 tampil1();
         }
 }//GEN-LAST:event_ppAntri1ActionPerformed

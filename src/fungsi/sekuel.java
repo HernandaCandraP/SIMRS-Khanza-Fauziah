@@ -2482,6 +2482,40 @@ public final class sekuel {
     private void cetak(String str) {
         System.out.println(str);
     }
+    
+    public String getBerat(String no_rawat, String nextline){
+        String beratbadan = "";
+        try {
+            if(!no_rawat.equals("")){
+                ps = connect.prepareStatement(
+                    "select berat from pemeriksaan_ralan WHERE no_rawat = ?");
+                try {
+                    ps.setString(1,no_rawat);
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        beratbadan += rs.getString("berat");
+                        if(nextline.equals("true")){
+                            beratbadan += " kg\n";
+                        }else{
+                            beratbadan += " kg, ";
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }finally{
+                    if(rs != null){
+                        rs.close();
+                    }
+                    if(ps != null){
+                        ps.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        }
+        return beratbadan;
+    }
 
     public class Painter extends Canvas {
 
