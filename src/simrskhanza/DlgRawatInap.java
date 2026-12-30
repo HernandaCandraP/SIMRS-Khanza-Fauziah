@@ -13871,7 +13871,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         MnPasteSOAP.setPreferredSize(new java.awt.Dimension(210, 26));
         MnPasteSOAP.addActionListener(this::MnPasteSOAPActionPerformed);
         
-        MnValidasi = new javax.swing.JMenuItem();
+        MnValidasi = new widget.MenuItem();
         MnValidasi.setBackground(new java.awt.Color(255, 255, 254));
         MnValidasi.setFont(new java.awt.Font("Tahoma", 0, 11));
         MnValidasi.setForeground(new java.awt.Color(50, 50, 50));
