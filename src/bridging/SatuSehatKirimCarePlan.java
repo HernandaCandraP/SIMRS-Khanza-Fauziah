@@ -47,7 +47,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",idpraktisi="",authorDisplay="";
+    private String link="",idsatusehat="",json="",idpasien="",idpraktisi="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -155,6 +155,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }   
@@ -643,10 +644,12 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                         headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                         json = "{" +
                                     "\"resourceType\" : \"CarePlan\"," +
-                                    "\"identifier\" : [{" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                        "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
-                                    "}]," +
+                                    "\"identifier\" : [" +
+                                        "{" +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
+                                            "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
+                                        "}" +
+                                    "]," +
                                     "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                     "\"status\" : \"active\"," +
                                     (tbObat.getValueAt(i,12).toString().equals("Ralan")?
@@ -752,10 +755,12 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                         json = "{" +
                                     "\"resourceType\" : \"CarePlan\"," +
                                     "\"id\": \""+tbObat.getValueAt(i,11).toString()+"\"," +
-                                    "\"identifier\" : [{" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                        "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
-                                    "}]," +
+                                    "\"identifier\" : [" +
+                                        "{" +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+idsatusehat+"\"," +
+                                            "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
+                                        "}" +
+                                    "]," +
                                     "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                     "\"status\" : \"active\"," +
                                     (tbObat.getValueAt(i,12).toString().equals("Ralan")?
